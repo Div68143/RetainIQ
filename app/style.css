@@ -327,3 +327,50 @@ footer {
     width: 44%;
   }
 }
+#currency {
+  width: auto;
+  color: #173e34;
+  font-size: 14px;
+  font-weight: 650;
+  padding: 6px 9px;
+  cursor: pointer;
+}
+#fx {
+  text-align: right;
+  font-size: 13px;
+  color: #45625a;
+  margin-top: 12px;
+}
+#rate {
+  width: 84px;
+  border: 1px solid #cdd9d0;
+  border-radius: 7px;
+  padding: 5px 6px;
+  background: white;
+}
+.bar {
+  grid-template-columns: 130px minmax(20px, 1fr) minmax(110px, max-content);
+}
+@media (max-width: 820px) {
+  .bar {
+    grid-template-columns: 105px minmax(12px, 1fr) minmax(90px, max-content);
+  }
+}
+@media (max-width: 560px) {
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-around;
+  }
+  .bar {
+    grid-template-columns: 1fr auto;
+  }
+  .track {
+    grid-row: 2;
+    grid-column: 1/-1;
+    height: 15px;
+  }
+  .bar strong {
+    font-size: 16px;
+  }
+}

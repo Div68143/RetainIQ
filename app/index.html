@@ -25,10 +25,26 @@
           ><button data-page="audit">Backtest</button
           ><button data-page="notes">Method</button>
         </nav>
-        <small class="tag">UCI / ONLINE RETAIL II</small>
+        <select id="currency" aria-label="Display currency">
+          <option value="USD">$ USD</option>
+          <option value="INR">₹ INR</option>
+        </select>
       </div>
     </header>
     <main class="wrap">
+      <div id="fx" hidden>
+        <label
+          >Illustrative rate · $1 = ₹
+          <input
+            type="number"
+            id="rate"
+            min="1"
+            max="999"
+            step="0.01"
+            value="85"
+            aria-label="Rupees per US dollar"
+        /></label>
+      </div>
       <section id="plan">
         <div class="row intro">
           <div>
@@ -52,7 +68,7 @@
           <article class="card wide">
             <div class="row">
               <h2>Net profit by policy</h2>
-              <small>TEST WINDOW · USD</small>
+              <small>TEST WINDOW · <span data-code>USD</span></small>
             </div>
             <div id="bars"></div>
             <div id="summary" aria-live="polite"></div>
@@ -76,9 +92,9 @@
         <details class="card block">
           <summary>Break-even heatmap</summary>
           <p>
-            Policy C profit in USD. Each cell reranks the cohort using your
-            budget and offer cost. Green indicates profit, orange indicates loss
-            and a dash means no offers.
+            Policy C profit in <span data-code>USD</span>. Each cell reranks the
+            cohort using your budget and offer cost. Green indicates profit,
+            orange indicates loss and a dash means no offers.
           </p>
           <div id="heat"></div>
         </details>
@@ -99,8 +115,9 @@
         <div class="card block">
           <h2>All windows</h2>
           <p>
-            Net profit with the original $5,000 budget, $15 offer, 30% margin
-            and 25% save rate.
+            Net profit with the original
+            <span data-usd="5000">$5,000</span> budget,
+            <span data-usd="15">$15</span> offer, 30% margin and 25% save rate.
           </p>
           <div id="all"></div>
         </div>
@@ -152,10 +169,11 @@
           <h2>Business recommendation</h2>
           <p>
             Pilot positive-value targeting with a randomized holdout. At the
-            default settings, 333 offers cost $4,995 and yield an estimated
-            $11,160 in net profit over the final window. The biggest risk is
-            that the assumed 25% save rate may overstate the effect of an offer
-            on high spenders.
+            default settings, 333 offers cost
+            <span data-usd="4995">$4,995</span> and yield an estimated
+            <span data-usd="11160.07575">$11,160</span> in net profit over the
+            final window. The biggest risk is that the assumed 25% save rate may
+            overstate the effect of an offer on high spenders.
           </p>
           <h2>Who enters the test?</h2>
           <p>
@@ -184,7 +202,8 @@
           <p>
             For backtested profit we substitute the observed churn indicator for
             predicted risk after selection. ROI divides profit by total offer
-            cost. GBP amounts use an illustrative $1.50 per pound throughout.
+            cost. GBP amounts use an illustrative
+            <span data-usd="1.5">$1.50</span> per pound throughout.
           </p>
           <h2>Where did the data come from?</h2>
           <p>

@@ -1,10 +1,16 @@
 const el = (id) => document.getElementById(id);
-const money = (v) =>
-  v.toLocaleString("en-US", {
+// Keep all ranking and budget arithmetic in USD. Convert only for display.
+let currency = "USD",
+  rate = 85;
+function money(usd, digits = 0) {
+  const inr = currency === "INR";
+  return (usd * (inr ? rate : 1)).toLocaleString(inr ? "en-IN" : "en-US", {
     style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
+    currency,
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
   });
+}
 const pct = (v) => (v === null ? "—" : (v * 100).toFixed(1) + "%");
 const num = (v) => v.toFixed(3);
 const rows = retail.customers;
@@ -40,6 +46,7 @@ function update() {
   const [budget, cost, m, s] = settings.map(([id], i) => {
     let v = +el(id).value;
     el(id + "Out").value = i < 2 ? money(v) : v + "%";
+    el(id).setAttribute("aria-valuetext", el(id + "Out").value);
     return v;
   });
   const policies = simulate(rows, budget, cost, m / 100, s / 100);
@@ -113,10 +120,7 @@ function lookup() {
     ["Churn risk", pct(p)],
     ["90-day spend", money(spend)],
     ["Mature orders", orders],
-    [
-      "Expected net value",
-      ev.toLocaleString("en-US", { style: "currency", currency: "USD" }),
-    ],
+    ["Expected net value", money(ev, 2)],
     ["Policy C", target ? "Target" : ev > 0 ? "Skip · budget" : "Skip · value"],
   ]
     .map(([a, b]) => "<div><p>" + a + "</p><b>" + b + "</b></div>")
@@ -144,18 +148,30 @@ el("windowSelect").innerHTML = retail.windows
   .map((w) => "<option>" + w.date + "</option>")
   .join("");
 el("windowSelect").selectedIndex = retail.windows.length - 1;
-table(
-  "all",
-  ["Cutoff", "Customers", "Churn", "A · Recency", "B · Risk", "C · Value"],
-  retail.windows.map((w) => [
-    w.date,
-    w.n,
-    pct(w.churn),
-    ...retail.profits
-      .filter((r) => r.date === w.date)
-      .map((r) => money(r.profit)),
-  ]),
-);
+function renderCurrency() {
+  el("fx").hidden = currency !== "INR";
+  document
+    .querySelectorAll("[data-code]")
+    .forEach((node) => (node.textContent = currency));
+  document.querySelectorAll("[data-usd]").forEach((node) => {
+    const n = Number(node.dataset.usd);
+    node.textContent = money(n, n === 1.5 ? 2 : 0);
+  });
+  table(
+    "all",
+    ["Cutoff", "Customers", "Churn", "A · Recency", "B · Risk", "C · Value"],
+    retail.windows.map((w) => [
+      w.date,
+      w.n,
+      pct(w.churn),
+      ...retail.profits
+        .filter((r) => r.date === w.date)
+        .map((r) => money(r.profit)),
+    ]),
+  );
+  update();
+  audit();
+}
 function audit() {
   const date = el("windowSelect").value,
     filter = (key) => retail[key].filter((r) => r.date === date);
@@ -211,5 +227,19 @@ function audit() {
   el("chart").innerHTML = svg + "</g></svg>";
 }
 el("windowSelect").onchange = audit;
-update();
-audit();
+
+el("currency").onchange = () => {
+  currency = el("currency").value;
+  renderCurrency();
+};
+el("rate").oninput = () => {
+  const input = el("rate");
+  if (input.checkValidity() && Number.isFinite(input.valueAsNumber)) {
+    rate = input.valueAsNumber;
+    renderCurrency();
+  }
+};
+el("rate").onblur = () => {
+  el("rate").value = rate;
+};
+renderCurrency();
