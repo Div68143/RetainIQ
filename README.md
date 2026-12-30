@@ -2,7 +2,7 @@
 
 **Which customers should receive a retention offer when the budget is fixed?**
 
-[Open the interactive planner](https://retainiq-retail-lab.successfulcroissant512.chatgpt.site) · [Technical notes](METHOD.md) · [Customer table](reports/customers.csv) · [Validation results](reports/scores.csv)
+[Open the interactive planner](https://div68143.github.io/RetainIQ/) · [Technical notes](METHOD.md) · [Customer table](reports/customers.csv) · [Validation results](reports/scores.csv)
 
 Python 3.12 · scikit-learn · 1,067,371 source lines · 6 forward tests · browser-based simulator
 
@@ -63,7 +63,7 @@ On Windows PowerShell activate with `.venv\Scripts\Activate.ps1`. Node is only n
 
 ## Hosting
 
-The linked deployment serves the precomputed app on ChatGPT Sites. For Render, deploy the repository as a static site using the included blueprint, or set the publish directory to `app` and the build command to `echo ready`. No backend or training job is needed at request time. Publish only the app directory as web assets.
+[GitHub Pages](https://div68143.github.io/RetainIQ/) serves the dashboard. The [deployment workflow](.github/workflows/pages.yml) checks policy calculations and publishes only `app/` when that directory changes on `main`. For Render, deploy the repository as a static site using the included blueprint, or set the publish directory to `app` and the build command to `echo ready`. No backend or training job is needed at request time. Publish only the app directory as web assets.
 
 ## Data credit
 
