@@ -1,0 +1,9 @@
+joblib==1.5.3
+numpy==2.3.5
+pandas==2.2.3
+pyarrow==25.0.1
+pytest==9.2.0
+python-calamine==0.12.0
+scikit-learn==1.8.0
+scipy==1.17.0
+threadpoolctl==3.6.0

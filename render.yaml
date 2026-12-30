@@ -1,0 +1,6 @@
+services:
+  - type: web
+    runtime: static
+    name: retainiq-retail
+    buildCommand: echo "Serving precomputed results"
+    staticPublishPath: ./app

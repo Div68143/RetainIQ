@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RetainIQ · Campaign planner</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <strong class="brand"
+          ><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#c3f688" />
+            <path
+              d="M8 23V10h8a5 5 0 0 1 0 10h-3m4-2 7 6"
+              fill="none"
+              stroke="#133d35"
+              stroke-width="3.5"
+            /></svg
+          >RetainIQ</strong
+        >
+        <nav>
+          <button class="on" data-page="plan">Planner</button
+          ><button data-page="audit">Backtest</button
+          ><button data-page="notes">Method</button>
+        </nav>
+        <small class="tag">UCI / ONLINE RETAIL II</small>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="plan">
+        <div class="row intro">
+          <div>
+            <small>RETENTION STRATEGY &nbsp; / &nbsp; 90 DAYS</small>
+            <h1>Campaign planner</h1>
+            <p>Compare three ways to spend your retention budget.</p>
+          </div>
+          <div class="badge">
+            6 Sep – 4 Dec 2011 &nbsp; · &nbsp; 2,786 customers
+          </div>
+        </div>
+        <div class="grid">
+          <aside class="card">
+            <div class="row">
+              <h2>Assumptions</h2>
+              <button id="reset">Reset</button>
+            </div>
+            <div id="inputs"></div>
+            <p id="capacity"></p>
+          </aside>
+          <article class="card wide">
+            <div class="row">
+              <h2>Net profit by policy</h2>
+              <small>TEST WINDOW · USD</small>
+            </div>
+            <div id="bars"></div>
+            <div id="summary" aria-live="polite"></div>
+          </article>
+        </div>
+        <div class="card block">
+          <div class="row">
+            <h2>Customer lookup</h2>
+            <label class="lookup"
+              >Customer ID
+              <input
+                id="search"
+                type="search"
+                list="ids"
+                autocomplete="off"
+                placeholder="Find an ID" /><datalist id="ids"></datalist
+            ></label>
+          </div>
+          <div id="detail" aria-live="polite"></div>
+        </div>
+        <details class="card block">
+          <summary>Break-even heatmap</summary>
+          <p>
+            Policy C profit in USD. Each cell reranks the cohort using your
+            budget and offer cost. Green indicates profit, orange indicates loss
+            and a dash means no offers.
+          </p>
+          <div id="heat"></div>
+        </details>
+        <p>
+          Historical simulation · The save rate is an assumption. No
+          intervention was observed.
+        </p>
+      </section>
+      <section id="audit" hidden>
+        <div class="intro">
+          <small>MODEL EVIDENCE</small>
+          <h1>Backtest</h1>
+          <p>
+            Six consecutive 90-day tests. Each model trains on fully observed
+            earlier windows.
+          </p>
+        </div>
+        <div class="card block">
+          <h2>All windows</h2>
+          <p>
+            Net profit with the original $5,000 budget, $15 offer, 30% margin
+            and 25% save rate.
+          </p>
+          <div id="all"></div>
+        </div>
+        <div class="row block">
+          <h2>Window details</h2>
+          <label
+            >Cutoff
+            <select id="windowSelect"></select
+          ></label>
+        </div>
+        <div class="card block">
+          <h2>Churn prediction</h2>
+          <div id="quality"></div>
+          <p>
+            Higher PR-AUC and ROC-AUC are better. Lower Brier and calibration
+            error (ECE) are better. Platt uses the prior test fold when
+            available.
+          </p>
+          <h3>Reliability by probability bin</h3>
+          <div id="chart"></div>
+        </div>
+        <div class="card block">
+          <h2>Profit uncertainty</h2>
+          <div id="intervals"></div>
+          <p>
+            95% percentile intervals from 3,000 resamples of selected customers.
+            These hold the assumed save rate and targeting rule fixed.
+          </p>
+        </div>
+        <div class="card block">
+          <h2>Customer segments</h2>
+          <div id="segments"></div>
+        </div>
+        <div class="card block">
+          <h2>Feature drift</h2>
+          <p>
+            Distribution changes since the previous cutoff. Larger values mean
+            more change.
+          </p>
+          <div id="drift"></div>
+        </div>
+      </section>
+      <section id="notes" hidden>
+        <div class="intro">
+          <small>RESEARCH NOTES</small>
+          <h1>How it works</h1>
+        </div>
+        <article class="card prose">
+          <h2>Business recommendation</h2>
+          <p>
+            Pilot positive-value targeting with a randomized holdout. At the
+            default settings, 333 offers cost $4,995 and yield an estimated
+            $11,160 in net profit over the final window. The biggest risk is
+            that the assumed 25% save rate may overstate the effect of an offer
+            on high spenders.
+          </p>
+          <h2>Who enters the test?</h2>
+          <p>
+            Customers need a remaining purchase in the 180 days ending 28 days
+            before scoring. This buffer allows time for returns. A customer
+            churns if no purchase survives returns during the following 90 days.
+          </p>
+          <h2>What was known?</h2>
+          <p>
+            Only credits visible by the snapshot reverse purchases. Later
+            returns never rewrite the past. The buffer cannot guarantee that an
+            older item will never be returned. Last-90-day spend uses the latest
+            information through the cutoff for the financial calculation only.
+          </p>
+          <h2>How are offers chosen?</h2>
+          <p>
+            A ranks by days since the latest mature purchase. B ranks by
+            logistic churn probability. C ranks by positive expected net value.
+            The maximum count is budget divided by offer cost, rounded down.
+            Lower customer IDs break ties.
+          </p>
+          <p>
+            <b>Expected value</b> = risk × save rate × margin × recent spend −
+            offer cost.
+          </p>
+          <p>
+            For backtested profit we substitute the observed churn indicator for
+            predicted risk after selection. ROI divides profit by total offer
+            cost. GBP amounts use an illustrative $1.50 per pound throughout.
+          </p>
+          <h2>Where did the data come from?</h2>
+          <p>
+            Of 1,067,371 lines, we excluded 22,523 in the overlapping sheet
+            period, 235,287 without customer IDs and 70 with nonpositive price.
+            We kept 791,045 sale lines and 18,446 credits for £16,343,669.04 net
+            revenue.
+          </p>
+          <p>
+            Adapted from Daqing Chen,
+            <a href="https://doi.org/10.24432/C5CG6D">Online Retail II</a>, UCI
+            Machine Learning Repository,
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a
+            >.
+          </p>
+        </article>
+      </section>
+      <footer>RetainIQ &nbsp; / &nbsp; Retail retention research</footer>
+    </main>
+    <script src="data.js"></script>
+    <script src="planner.js"></script>
+    <script src="ui.js"></script>
+  </body>
+</html>
